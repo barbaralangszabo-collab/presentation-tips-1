@@ -1,0 +1,59 @@
+/* Global font + background */
+body {
+    font-family: Calibri, "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: #e8f5e9; /* light green background */
+}
+
+/* 3D Card Flip */
+.card-perspective {
+    perspective: 1000px;
+    height: 100%;
+}
+
+.card-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+    cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 
+                0 2px 4px -2px rgba(0, 0, 0, 0.06);
+    border-radius: 0.75rem;
+}
+
+.card-container:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+                0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.card-container.flipped {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: inherit;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Light blue front */
+.card-front {
+    transform: rotateY(0deg);
+    background-color: #dbeafe;
+    border-bottom: 4px solid;
+    border-color: inherit;
+    color: #1e3a8a;
+}
+
+/* Light orange back */
+.card-back {
+    transform: rotateY(180deg);
+    background-color: #ffedd5;
